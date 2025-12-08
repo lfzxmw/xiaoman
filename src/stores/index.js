@@ -59,18 +59,15 @@ watch(state,(newObj)=>{
       //动态路由的
       function addMenu1(router){
         const menu = state.value.menuList
-        const module = import.meta.glob('../views/**/*.vue')
         let routeArr = []
         menu.forEach((item)=>{
           if(item.children){
             item.children.forEach((val)=>{
-              let url = `../views/${val.url}.vue`
-              val.component = module[url]
+              val.component = () => import('../views/' + val.url + '.vue')
               routeArr.push(...val.children)
             })
           }else{
-            let url = `../views/${item.url}.vue`
-            val.component = module[url]
+            item.component = () => import('../views/' + item.url + '.vue')
             routeArr.push(item)
           }
         })
@@ -88,25 +85,20 @@ function addMenu(router,type){
                 }
             }
             const menu=state.value.menuList
-                        //这里**代表0或多个文件夹，*代表文件。就是把views下的文件全部导入
-            const module =import.meta.glob('../views/**/*.vue')
             //这个是菜单格式化后的路由数组
-            const routeArr=[]
+            const routeArr = []
             //格式化菜单路由
             menu.forEach(item => {
                    //如果菜单有children
                 if(item.children){
-                    		//把children遍历格式化
+                        		//把children遍历格式化
                     item.children.forEach(val => {
-                        let url=`../views/${val.url}.vue`
-                        				//这里通过url取出对应的组件
-                        val.component=module[url]
+                        val.component = () => import('../views/' + val.url + '.vue')
                     })
                //需要注意的是我们只需要为item.children中的菜单添加路由，所以我们把它解构出来
                     routeArr.push(...item.children)
                 }else{
-                  let url=`../views/${item.url}.vue`
-                  item.component=module[url]
+                  item.component = () => import('../views/' + item.url + '.vue')
                   routeArr.push(item)
                 }
             })

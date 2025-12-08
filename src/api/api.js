@@ -1,7 +1,7 @@
 /*
   整个项目的统一管理
 */
-import request from './request'
+import request from './request.js'
 
 //请求首页左侧的数据
 export default {

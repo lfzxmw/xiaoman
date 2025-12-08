@@ -1,4 +1,4 @@
-const env = import.meta.env.MODE || "prod"
+const env = (typeof process !== 'undefined' && process.env && process.env.NODE_ENV) ? process.env.NODE_ENV : "prod"
 const EnvConfig = {
   //开发环境
   //mock为true时，请求mock数据开发环境api

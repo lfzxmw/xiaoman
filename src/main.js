@@ -1,7 +1,7 @@
 import { createApp } from 'vue'
 import App from './App.vue'
 import '@/assets/less/index.less'
-import router from './router' // 引入路由
+import router from './router/index.js' // 引入路由
 import * as ElementPlusIconsVue from '@element-plus/icons-vue'
 import api from '@/api/api.js'
 
@@ -13,7 +13,7 @@ import ElementPlus from 'element-plus'
 import 'element-plus/dist/index.css'
 
 //引入pinia
-import { useAllDataStore } from '@/stores'
+import { useAllDataStore } from '@/stores/index.js'
 
 // function isRoute(to){
 //    return router.getRoutes().filter(item=>item.path===to.path).length>0
